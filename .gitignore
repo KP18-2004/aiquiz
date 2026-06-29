@@ -14,6 +14,7 @@ dist/
 # Local/specification artifacts
 specs/
 .specify/
+.agents/
 secret_key.txt
 
 .DS_Store
