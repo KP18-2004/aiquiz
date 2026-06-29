@@ -232,7 +232,7 @@ Browser          routes.py       ScoringService       Repository
 
 ```
 ┌──────────────────┐      ┌───────────────────┐      ┌─────────────────┐
-│  QuizGeneration  │      │  OpenAILLMClient   │      │   OpenAI API    │
+│  QuizGeneration  │      │  OpenAILLMClient  │      │   OpenAI API    │
 │     Service      │      │                   │      │  (gpt-4o-mini)  │
 └────────┬─────────┘      └────────┬──────────┘      └────────┬────────┘
          │                         │                          │
