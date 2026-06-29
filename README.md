@@ -13,10 +13,10 @@ The application follows a **layered architecture** with clear separation of conc
 ```
 ┌─────────────────────────────────────────────────────┐
 │                   Presentation Layer                │
-│          (Flask routes, Jinja2 templates, CSS)       │
+│          (Flask routes, Jinja2 templates, CSS)      │
 ├─────────────────────────────────────────────────────┤
 │                   Application Layer                 │
-│       (QuizGenerationService, ScoringService)        │
+│       (QuizGenerationService, ScoringService)       │
 ├──────────────────────┬──────────────────────────────┤
 │   External Services  │      Data Access Layer       │
 │  (WikipediaRetriever │      (Repository, SQLite)    │
@@ -106,22 +106,22 @@ src/aiquiz/
     │                                                │
     │──── Submits topic "Photosynthesis" ───────────►│
     │          │                                     │
-    │          │    ┌──── Wikipedia API ────┐         │
-    │          │    │  Fetch topic summary  │         │
-    │          │    └──────────┬────────────┘         │
-    │          │    ┌──────────▼────────────┐         │
-    │          │    │    OpenAI API call    │         │
-    │          │    │  Generate 5 questions │         │
-    │          │    └──────────┬────────────┘         │
-    │          │    ┌──────────▼────────────┐         │
-    │          │    │  Validate + Persist   │         │
-    │          │    └──────────┬────────────┘         │
+    │          │    ┌──── Wikipedia API ────┐        │
+    │          │    │  Fetch topic summary  │        │
+    │          │    └──────────┬────────────┘        │
+    │          │    ┌──────────▼────────────┐        │
+    │          │    │    OpenAI API call    │        │
+    │          │    │  Generate 5 questions │        │
+    │          │    └──────────┬────────────┘        │
+    │          │    ┌──────────▼────────────┐        │
+    │          │    │  Validate + Persist   │        │
+    │          │    └──────────┬────────────┘        │
     │◄─── Redirect to quiz page ─────────────────────│
     │                                                │
     │──── Selects answers, clicks Submit ───────────►│
-    │          │    ┌──────────▼────────────┐         │
-    │          │    │  Score + Save attempt │         │
-    │          │    └──────────┬────────────┘         │
+    │          │    ┌──────────▼────────────┐        │
+    │          │    │  Score + Save attempt │        │
+    │          │    └──────────┬────────────┘        │
     │◄─── Redirect to results page ──────────────────│
     │                                                │
     │──── Clicks "Past quizzes" ────────────────────►│
@@ -138,40 +138,40 @@ src/aiquiz/
 Browser          routes.py      QuizGenerationService   WikipediaRetriever   OpenAILLMClient    Repository
   │                 │                   │                       │                  │                │
   │─POST /quizzes──►│                   │                       │                  │                │
-  │                 │──validate_topic()─►│                       │                  │                │
+  │                 │──validate_topic()─►│                      │                  │                │
   │                 │◄─(ok, topic)──────│                       │                  │                │
-  │                 │──generate(topic)──►│                       │                  │                │
+  │                 │──generate(topic)──►│                      │                  │                │
   │                 │                   │──retrieve(topic)─────►│                  │                │
   │                 │                   │                       │──GET opensearch─►│(Wikipedia API) │
   │                 │                   │                       │◄─search results──│                │
   │                 │                   │                       │──GET summary────►│                │
   │                 │                   │◄─RetrievalResult──────│                  │                │
-  │                 │                   │──generate_questions()─────────────────►│                │
-  │                 │                   │                                        │──POST /chat───►│(OpenAI API)
-  │                 │                   │                                        │◄─JSON response─│
-  │                 │                   │◄─list[dict] (5 questions)──────────────│                │
-  │                 │                   │──validate_generated_questions()        │                │
+  │                 │                   │──generate_questions()─────────────────►  │                │
+  │                 │                   │                                          │──POST /chat───►│(OpenAI API)
+  │                 │                   │                                          │◄─JSON response─│
+  │                 │                   │◄─list[dict] (5 questions)──────────────  │                │
+  │                 │                   │──validate_generated_questions()          │                │
   │                 │◄─GeneratedQuiz────│                       │                  │                │
-  │                 │──create_quiz()────────────────────────────────────────────────────────────►│
-  │                 │◄─quiz_id──────────────────────────────────────────────────────────────────│
-  │◄─302 redirect──│                   │                       │                  │                │
+  │                 │──create_quiz()───────────────────────────────────────────────────────────────►│
+  │                 │◄─quiz_id──────────────────────────────────────────────────────────────────────│
+  │◄─302 redirect──│                   │                        │                  │                │
 ```
 
 ### 3.2 Quiz Submission Sequence
 
 ```
 Browser          routes.py       ScoringService       Repository
-  │                 │                  │                  │
-  │─POST /submit───►│                  │                  │
+  │                 │                  │                │
+  │─POST /submit───►│                  │                │
   │                 │──get_quiz()──────────────────────►│
-  │                 │◄─Quiz object─────────────────────│
+  │                 │◄─Quiz object───────────────────── │
   │                 │──collect_answers()                │
-  │                 │──score_answers()─►│                  │
-  │                 │                  │─compare labels──│
-  │                 │◄─(score, answers)│                  │
-  │                 │──save_attempt()───────────────────►│
-  │                 │◄─attempt_id──────────────────────│
-  │◄─302 redirect──│                  │                  │
+  │                 │──score_answers()─►│               │
+  │                 │                  │─compare labels─│
+  │                 │◄─(score, answers)│                │
+  │                 │──save_attempt()──────────────────►│
+  │                 │◄─attempt_id───────────────────────│
+  │◄─302 redirect──│                  │                 │
 ```
 
 ---
@@ -253,7 +253,7 @@ Browser          routes.py       ScoringService       Repository
          │                         │                          │
          │                         │─json.loads(response)     │
          │                         │─extract "questions" key  │
-         │◄─list[dict]────────────│                          │
+         │◄─list[dict]────────────│                           │
          │                         │                          │
          │─validate_generated_     │                          │
          │  questions()            │                          │
