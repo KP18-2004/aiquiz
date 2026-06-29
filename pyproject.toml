@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiquiz"
+version = "0.1.0"
+description = "AI-powered knowledge quiz builder MVP"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask>=3.0",
+    "openai>=1.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+test = [
+    "beautifulsoup4>=4.12",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aiquiz = ["templates/*.html", "static/*.css", "storage/*.sql"]

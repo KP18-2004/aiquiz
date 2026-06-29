@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ quiz.topic.text }} Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <a href="{{ url_for('web.index') }}">New quiz</a>
+      <a href="{{ url_for('web.history') }}">Past quizzes</a>
+    </nav>
+    <section class="panel">
+      <p class="eyebrow">{{ quiz.grounding_status|title }} quiz</p>
+      <h1>{{ quiz.topic.text }}</h1>
+      {% if quiz.grounding_status != "grounded" %}
+        <p class="notice">Reference material was unavailable, so this quiz is marked ungrounded.</p>
+      {% endif %}
+      {% if error %}
+        <p class="alert">{{ error }}</p>
+      {% endif %}
+      <form method="post" action="{{ url_for('web.submit_quiz', quiz_id=quiz.id) }}">
+        {% for question in quiz.questions %}
+          <fieldset class="question {% if question.id in missing %}missing{% endif %}">
+            <legend>{{ question.position }}. {{ question.prompt }}</legend>
+            {% for choice in question.choices %}
+              <label class="choice">
+                <input type="radio" name="q_{{ question.id }}" value="{{ choice.label }}">
+                <span>{{ choice.label }}. {{ choice.text }}</span>
+              </label>
+            {% endfor %}
+          </fieldset>
+        {% endfor %}
+        <button type="submit">Submit quiz</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

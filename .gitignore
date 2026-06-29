@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+dist/
+*.egg-info/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Local/specification artifacts
+specs/
+.specify/
+secret_key.txt
+
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/

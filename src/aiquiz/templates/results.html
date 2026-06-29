@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <a href="{{ url_for('web.index') }}">New quiz</a>
+      <a href="{{ url_for('web.history') }}">Past quizzes</a>
+    </nav>
+    <section class="panel">
+      <p class="eyebrow">{{ review.grounding_status|title }} quiz</p>
+      <h1>{{ review.topic_text }}</h1>
+      <p class="score">{{ review.score }}/{{ review.total_questions }} correct</p>
+      {% for question in review.questions %}
+        <article class="result {{ 'correct' if question.is_correct else 'incorrect' }}">
+          <h2>{{ question.position }}. {{ question.prompt }}</h2>
+          <ul>
+            {% for choice in question.choices %}
+              <li>{{ choice.label }}. {{ choice.text }}</li>
+            {% endfor %}
+          </ul>
+          <p>Selected: <strong>{{ question.selected_label }}</strong></p>
+          <p>Correct answer: <strong>{{ question.correct_label }}</strong></p>
+          <p>{{ "Correct" if question.is_correct else "Incorrect" }}</p>
+          <p class="explanation">{{ question.explanation }}</p>
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

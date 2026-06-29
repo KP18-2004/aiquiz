@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past Quizzes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <a href="{{ url_for('web.index') }}">New quiz</a>
+      <a href="{{ url_for('web.history') }}">Past quizzes</a>
+    </nav>
+    <section class="panel">
+      <h1>Past quizzes</h1>
+      {% if error %}
+        <p class="alert">{{ error }}</p>
+      {% endif %}
+      {% if attempts %}
+        <div class="history-list">
+          {% for attempt in attempts %}
+            <a class="history-item" href="{{ url_for('web.show_history_detail', attempt_id=attempt.attempt_id) }}">
+              <span>{{ attempt.topic_text }}</span>
+              <span>{{ attempt.score }}/{{ attempt.total_questions }} correct</span>
+              <span>{{ attempt.grounding_status|title }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>No quiz attempts yet.</p>
+        <a class="button-link" href="{{ url_for('web.index') }}">Start a quiz</a>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

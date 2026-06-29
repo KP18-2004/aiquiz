@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Quiz Builder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <a href="{{ url_for('web.index') }}">AI Quiz Builder</a>
+      <a href="{{ url_for('web.history') }}">Past quizzes</a>
+    </nav>
+    <section class="panel">
+      <h1>Generate a knowledge quiz</h1>
+      {% if error %}
+        <p class="alert">{{ error }}</p>
+      {% endif %}
+      <form method="post" action="{{ url_for('web.create_quiz') }}" class="topic-form">
+        <label for="topic">Topic</label>
+        <input id="topic" name="topic" value="{{ topic or '' }}" placeholder="Photosynthesis" autocomplete="off">
+        <button type="submit">Generate quiz</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
